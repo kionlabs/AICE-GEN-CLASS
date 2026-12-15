@@ -33,6 +33,10 @@ blockquote,pre{margin:16px 0;background:#edf5ff;padding:18px;border-radius:10px;
 textarea{display:block;width:100%;padding:14px;font:inherit;border:1px solid #aabbd4;border-radius:10px;margin:8px 0;resize:vertical}
 button,summary,.download{font:inherit;font-weight:bold;cursor:pointer;border:0}
 summary{color:#1a50b7}
+.editor{display:inline-block;background:#e1f7f3;color:#065e54;border-radius:10px;padding:10px 15px;margin:4px 0 16px}
+.editor:hover{text-decoration:underline}
+details+details{border-top:0;margin-top:-20px}
+pre{font-family:Consolas,"Malgun Gothic",monospace;word-break:normal}
 details{margin:20px 0;border-block:1px solid #dae4f3;padding:16px 0}
 .check{display:flex;align-items:flex-start;gap:10px;color:#116551}
 input{width:20px;height:20px;flex:none;accent-color:#11755f}

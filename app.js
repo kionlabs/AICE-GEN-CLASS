@@ -4,7 +4,8 @@ const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll(
 const key='wise-gen:'+location.pathname;
 let done={};
 try {done=JSON.parse(localStorage.getItem(key))||{}} catch {}
-const id=(i,j)=>i+'-'+j;
+const id=(i,j)=>i===0?'prompt-v2-'+j:i+'-'+j;
+const editor='<a class="editor" href="https://markdown.kr/" target="_blank" rel="noopener noreferrer">마크다운 실습 사이트 바로가기 ↗</a>';
 const count=i=>lessons[i].tasks.filter((_,j)=>done[id(i,j)]).length;
 const idx=i=>String(i+1).padStart(2,'0');
 const upcoming=['생성형 AI 기반 콘텐츠 제작','정보 검색 및 수집','데이터 분석 및 시각화','AI 에이전트와 업무 자동화'];
@@ -28,13 +29,15 @@ function render(){
     <section class="hero"><small>과목 ${idx(i)}</small><h1>${escapeText(l.title)}</h1>
     <p>${escapeText(l.tip)}</p></section>
     ${i===3?'<a class="download" download href="./attendance.csv">가상 출석 자료 다운로드 ↓ CSV</a>':''}
-    <p>아래 입력란은 개인 메모용입니다. 작성한 요청을 복사해 사용하는 AI에서 실행하세요.</p>
+    <p>예제를 복사한 뒤 새 탭에서 실행하세요. 직접 쓴 내용은 페이지를 이동하기 전에 따로 저장하세요.</p>
     ${l.tasks.map((t,j)=>`
     <article><small>활동 ${idx(j)}</small><h2>${escapeText(t.title)}</h2>
     <blockquote>${escapeText(t.source)}</blockquote><p>${escapeText(t.task)}</p>
-    <label>내 프롬프트<textarea rows="4" placeholder="제공 자료와 조건을 참고해 직접 작성해 보세요."></textarea></label>
-    <button data-copy="mine">내 요청 복사</button>
-    <details><summary>예시 답안 보기</summary><pre>${escapeText(t.example+'\n\n[참고자료]\n'+t.source)}</pre><button data-copy="example">예시 복사</button></details>
+    ${t.markdown?editor:''}
+    ${j<2&&i===0?'':'<label>내 프롬프트<textarea rows="4" placeholder="나만의 요청을 작성해 보세요."></textarea></label><button data-copy="mine">내 요청 복사</button>'}
+    ${(t.examples||[['예시 답안',t.example+'\n\n'+t.source]]).map(([title,body],n)=>`
+      <details ${j===0&&n===0?'open':''}><summary>${escapeText(title)}</summary>
+      <pre>${escapeText(body)}</pre><button data-copy="example" aria-label="${escapeText(title)} 복사">예시 복사</button></details>`).join('')}
     <label class="check"><input type="checkbox" data-id="${id(i,j)}" ${done[id(i,j)]?'checked':''}>${escapeText(t.check)}</label>
     </article>`).join('')}
     <nav><a href="#home">전체 과목</a>${lessons[i+1]?`<a href="#${i+2}">다음 과목 →</a>`:''}</nav>`;
@@ -48,7 +51,7 @@ main.onchange=e=>{
 main.onclick=async e=>{
   const b=e.target;
   if(!b.dataset.copy)return;
-  const field=b.closest('article').querySelector(b.dataset.copy==='mine'?'textarea':'pre');
+  const field=b.dataset.copy==='mine'?b.closest('article').querySelector('textarea'):b.closest('details').querySelector('pre');
   const value=(field.value??field.textContent).trim();
   const original=b.dataset.copy==='mine'?'내 요청 복사':'예시 복사';
   if(!value){field.focus();return}
