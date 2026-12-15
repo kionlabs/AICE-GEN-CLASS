@@ -7,6 +7,7 @@ try {done=JSON.parse(localStorage.getItem(key))||{}} catch {}
 const id=(i,j)=>i+'-'+j;
 const count=i=>lessons[i].tasks.filter((_,j)=>done[id(i,j)]).length;
 const idx=i=>String(i+1).padStart(2,'0');
+const upcoming=['생성형 AI 기반 콘텐츠 제작','정보 검색 및 수집','데이터 분석 및 시각화','AI 에이전트와 업무 자동화'];
 function render(){
   const i=Number(location.hash.slice(1))-1;
   const l=lessons[i];
@@ -17,9 +18,12 @@ function render(){
     <section class="hero"><small>WISE EDU &nbsp; / &nbsp; AICE GENERATIVE</small>
     <h1>${escapeText(classroom.title)}</h1><p>${escapeText(classroom.notice)}</p>
     <label>완료한 활동 &nbsp; ${finished} / ${total}<progress value="${finished}" max="${total}"></progress></label></section>
-    <h2>오늘의 실무 활동</h2><div class="grid">${lessons.map((lesson,k)=>`
+    <h2>실무 중심 학습과정</h2><div class="grid">${lessons.map((lesson,k)=>`
     <a class="card" href="#${k+1}"><small>과목 ${idx(k)}</small><h3>${escapeText(lesson.title)}</h3>
-    <p>${escapeText(lesson.intro)}</p><strong>${count(k)} / ${lesson.tasks.length} 완료 <span>열기 →</span></strong></a>`).join('')}</div>`:`
+    <p>${escapeText(lesson.intro)}</p><strong>${count(k)} / ${lesson.tasks.length} 완료 <span>열기 →</span></strong></a>`).join('')}
+    ${upcoming.slice(lessons.length-1).map((title,k)=>`
+    <div class="card locked" aria-disabled="true"><small>과목 ${idx(lessons.length+k)}</small>
+    <h3>${escapeText(title)}</h3><strong>공개 예정</strong></div>`).join('')}</div>`:`
     <a href="#home">← 전체 과목</a>
     <section class="hero"><small>과목 ${idx(i)}</small><h1>${escapeText(l.title)}</h1>
     <p>${escapeText(l.tip)}</p></section>

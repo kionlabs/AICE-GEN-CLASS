@@ -22,7 +22,10 @@ h3{font-size:21px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:16px;margin-top:18px}
 .card,article{background:white;border:1px solid #dbe4f3;border-radius:18px;padding:clamp(20px,3vw,32px);box-shadow:0 5px 15px #12377506}
 .card{color:inherit;display:flex;flex-direction:column}
-.card:hover{border-color:#2969db}
+a.card:hover{border-color:#2969db}
+.locked{background:#edf1f6;color:#55647a;box-shadow:none;cursor:not-allowed}
+.locked small,.locked strong{color:inherit}
+.locked strong{padding-top:16px}
 .card p{margin:0 0 24px;color:#495c77;font-weight:400}
 strong{margin-top:auto;font-size:14px}
 article{max-width:820px;margin:20px auto}
