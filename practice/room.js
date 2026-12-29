@@ -47,6 +47,7 @@ function room(i,j){
  if(keep(k))status('수정 중 · 이 기기에 저장됨. 작성 후 제출하세요.')
  }
  main.querySelectorAll('textarea,[data-rule]').forEach(el=>el.oninput=()=>{w[el.id||el.dataset.rule]=el.id?el.value:el.checked;change()});
+ if(i===4)agentPanel(j,w,change);
  const upload=document.getElementById('upload');
  if(upload)upload.onchange=async()=>{
  const f=upload.files[0];if(!f)return;
@@ -65,6 +66,7 @@ function room(i,j){
  }
  if(op==='remove'){delete w.img;change();room(i,j);return}
  if(op==='submit'){
+ if(i===4&&!w.prompt?.trim())return status(j<4?'내 프롬프트를 작성해 주세요.':'최신 설계서를 만들어 주세요.');
  if(!w.answer?.trim()&&!w.img)return status('답안이나 결과 이미지를 먼저 남겨 주세요.');
  if(((i===1&&(j===0||j===3))||(i===2&&j===0)||(i===3&&j===6))&&!w.prompt?.trim())return status('이 문항은 프롬프트도 제출해 주세요.');
  if(!rules.every((_,n)=>w[n]))return status('제출 전 확인 항목을 모두 점검해 주세요.');
